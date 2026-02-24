@@ -1,0 +1,165 @@
+body {
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ text-align: center;
+ margin: 0;
+ padding: 20px;
+ background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+ color: #333;
+ min-height: 100vh;
+ transition: all 0.3s ease;
+ animation: fadeIn 1s ease-in;
+}
+@keyframes fadeIn {
+ from { opacity: 0; }
+ to { opacity: 1; }
+}
+textarea {
+ width: 300px;
+ height: 100px;
+ padding: 10px;
+ margin-bottom: 10px;
+ border: 2px solid #ddd;
+ border-radius: 10px;
+ font-size: 16px;
+ transition: border-color 0.3s, box-shadow 0.3s;
+ resize: vertical;
+}
+textarea:focus {
+ border-color: #667eea;
+ box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+ outline: none;
+}
+input[type="file"] {
+ margin-bottom: 10px;
+ padding: 10px;
+ border: 2px solid #ddd;
+ border-radius: 10px;
+ background: rgba(255,255,255,0.9);
+ transition: border-color 0.3s;
+}
+input[type="file"]:hover {
+ border-color: #667eea;
+}
+button {
+ padding: 10px 15px;
+ margin: 5px;
+ cursor: pointer;
+ border: none;
+ border-radius: 25px;
+ background: linear-gradient(45deg, #667eea, #764ba2);
+ color: white;
+ font-weight: bold;
+ transition: all 0.3s ease;
+ box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+button:hover {
+ transform: translateY(-3px);
+ box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+button:active {
+ transform: translateY(0);
+}
+#searchInput {
+ width: 300px;
+ padding: 10px;
+ margin-bottom: 20px;
+ border: 2px solid #ddd;
+ border-radius: 10px;
+ font-size: 16px;
+ background: rgba(255,255,255,0.9);
+ transition: border-color 0.3s, box-shadow 0.3s;
+}
+#searchInput:focus {
+ border-color: #667eea;
+ box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+ outline: none;
+}
+#notesList {
+ margin-top: 20px;
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: center;
+ gap: 20px;
+}
+.note {
+ background-color: rgba(255,255,255,0.95);
+ margin: 10px auto;
+ padding: 15px;
+ width: 320px;
+ border-radius: 15px;
+ text-align: left;
+ position: relative;
+ box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+ animation: slideIn 0.5s ease-out;
+ transition: transform 0.3s, box-shadow 0.3s;
+ backdrop-filter: blur(10px);
+}
+@keyframes slideIn {
+ from { transform: translateY(20px); opacity: 0; }
+ to { transform: translateY(0); opacity: 1; }
+}
+.note:hover {
+ transform: translateY(-5px);
+ box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+}
+.deleteBtn {
+ position: absolute;
+ top: 10px;
+ right: 10px;
+ background: linear-gradient(45deg, #dc3545, #c82333);
+ color: white;
+ border: none;
+ padding: 5px 10px;
+ cursor: pointer;
+ border-radius: 20px;
+ transition: all 0.3s ease;
+}
+.deleteBtn:hover {
+ background: linear-gradient(45deg, #bd2130, #a02622);
+ transform: scale(1.1);
+}
+.timestamp {
+ font-size: 0.8em;
+ color: #666;
+ margin-top: 5px;
+ font-style: italic;
+}
+.attachments {
+ margin-top: 10px;
+ border-top: 1px solid #eee;
+ padding-top: 10px;
+}
+.attachment {
+ margin: 5px 0;
+ padding: 10px;
+ background: #f9f9f9;
+ border-radius: 8px;
+ transition: background 0.3s;
+}
+.attachment:hover {
+ background: #e9ecef;
+}
+.attachment img {
+ max-width: 100%;
+ height: auto;
+ border-radius: 5px;
+ transition: transform 0.3s;
+}
+.attachment img:hover {
+ transform: scale(1.1);
+}
+/* Responsive Design */
+@media (max-width: 768px) {
+ textarea, #searchInput {
+  width: 100%;
+  max-width: 300px;
+ }
+ .note {
+  width: 100%;
+  max-width: 320px;
+ }
+ #notesList {
+  flex-direction: column;
+  align-items: center;
+ }
+}
